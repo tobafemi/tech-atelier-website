@@ -48,15 +48,15 @@ const Hero: React.FC = () => {
             variants={item}
             className="text-[2.75rem] sm:text-6xl xl:text-7xl font-bold tracking-tighter text-slate-950 leading-[0.95] text-balance mb-8"
           >
-            AI agents that grow your revenue <span className="text-emerald-500">and cut your costs.</span>
+            Automation that grows your revenue <span className="text-emerald-500">and cuts your costs.</span>
           </motion.h1>
 
           <motion.p
             variants={item}
             className="text-lg md:text-xl text-slate-500 leading-relaxed mb-10 max-w-xl font-light text-pretty"
           >
-            Tailor-made for your business, built to production standard and secure by design. Delivered by a team
-            of engineers and business specialists who measure success by your bottom line.
+            AI agents tailor-made for your business, built to production standard and secure by design. Delivered
+            by a team of engineers and business specialists who measure success by your bottom line.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-col sm:flex-row gap-4">
