@@ -4,31 +4,51 @@ import { ArrowRight, Check } from 'lucide-react';
 import { useContact } from '../lib/contact';
 import { asset } from '../lib/asset';
 
-const POINTS = [
-  'Finds new referral partners every week and scores each one for fit',
-  'Writes a personal email to each, checked against UK email law first',
-  'You approve every email before anything is sent',
-  'Reads replies, flags warm leads straight away and handles opt-outs',
-  'Sends one polite follow-up, then a summary every Monday',
-];
+export interface AgentDemoProps {
+  /** Small label above the name, e.g. "See one at work · Lead generation" */
+  eyebrow: string;
+  name: string;
+  description: string;
+  points: string[];
+  goodFor: string;
+  measuredBy: string;
+  /** Video file in /public, e.g. "videos/referral-outreach-agent.mp4" */
+  video: string;
+  poster: string;
+  /** Line under the video, e.g. what example data it uses */
+  caption: string;
+  /** Put the video on the right on large screens */
+  reverse?: boolean;
+}
 
-/** Featured demo: the referral outreach agent, shown working for a law firm (example data). */
-const AgentDemo: React.FC = () => {
+/** Featured agent with its demo video. */
+const AgentDemo: React.FC<AgentDemoProps> = ({
+  eyebrow,
+  name,
+  description,
+  points,
+  goodFor,
+  measuredBy,
+  video,
+  poster,
+  caption,
+  reverse = false,
+}) => {
   const openContact = useContact();
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Only play while the video is on screen, to save data on phones
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const el = videoRef.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
       },
       { threshold: 0.35 }
     );
-    observer.observe(video);
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
@@ -40,37 +60,38 @@ const AgentDemo: React.FC = () => {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="mb-6 bg-slate-950 text-white rounded-3xl p-6 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden relative"
     >
-      <div className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+      <div
+        className={`absolute -top-40 w-[520px] h-[520px] rounded-full bg-emerald-500/10 blur-3xl pointer-events-none ${
+          reverse ? '-left-40' : '-right-40'
+        }`}
+      />
 
-      <div className="lg:col-span-7 relative">
+      <div className={`lg:col-span-7 relative ${reverse ? 'lg:order-last' : ''}`}>
         <div className="rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video shadow-2xl shadow-emerald-500/10">
           <video
             ref={videoRef}
             className="w-full h-full object-cover"
-            src={asset('videos/referral-outreach-agent.mp4')}
-            poster={asset('videos/referral-outreach-agent-poster.jpg')}
+            src={asset(video)}
+            poster={asset(poster)}
             muted
             loop
             playsInline
             controls
             preload="metadata"
-            aria-label="Demo video of the Referral Outreach Agent"
+            aria-label={`Demo video of the ${name}`}
           />
         </div>
-        <p className="mt-3 text-xs text-slate-500">Shown working for a private client law firm, with example data.</p>
+        <p className="mt-3 text-xs text-slate-500">{caption}</p>
       </div>
 
       <div className="lg:col-span-5 relative">
         <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full inline-block mb-6">
-          See one at work · Lead generation
+          {eyebrow}
         </span>
-        <h3 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Referral Outreach Agent</h3>
-        <p className="text-slate-400 font-light leading-relaxed mb-7">
-          Finds the businesses most likely to send you clients, writes to each one personally, and turns their
-          replies into warm leads.
-        </p>
+        <h3 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">{name}</h3>
+        <p className="text-slate-400 font-light leading-relaxed mb-7">{description}</p>
         <ul className="space-y-3 mb-8">
-          {POINTS.map((point) => (
+          {points.map((point) => (
             <li key={point} className="flex gap-3 text-slate-200 text-[15px]">
               <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
                 <Check size={12} strokeWidth={3} />
@@ -82,11 +103,11 @@ const AgentDemo: React.FC = () => {
         <dl className="space-y-4 pt-6 border-t border-white/10 text-sm mb-8">
           <div>
             <dt className="text-[10px] font-bold tracking-[0.2em] uppercase text-slate-500 mb-1">Good for</dt>
-            <dd className="text-slate-300">Law firms, care providers, mortgage brokers, clinics, accountants</dd>
+            <dd className="text-slate-300">{goodFor}</dd>
           </div>
           <div>
             <dt className="text-[10px] font-bold tracking-[0.2em] uppercase text-slate-500 mb-1">Measured by</dt>
-            <dd className="text-slate-300">Warm replies, meetings booked, referrals received</dd>
+            <dd className="text-slate-300">{measuredBy}</dd>
           </div>
         </dl>
         <button

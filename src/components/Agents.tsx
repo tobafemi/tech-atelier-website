@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MessageSquareText, FileCheck2, Inbox } from 'lucide-react';
-import { AGENTS } from '../constants';
+import { AGENTS, DEMOS } from '../constants';
 import SectionHeading from './SectionHeading';
 import AgentDemo from './AgentDemo';
 
@@ -20,7 +20,9 @@ const Agents: React.FC = () => (
         intro="Each one starts from a proven base and is set up around your systems, your rules and the way you talk to customers. Anything else worth automating comes out of the audit."
       />
 
-      <AgentDemo />
+      {DEMOS.map((demo, index) => (
+        <AgentDemo key={demo.name} {...demo} reverse={index % 2 === 1} />
+      ))}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {AGENTS.map((agent, index) => (

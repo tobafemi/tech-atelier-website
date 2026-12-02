@@ -1,4 +1,5 @@
 import type { Agent, Project, StandardPoint, Step } from './types';
+import type { AgentDemoProps } from './components/AgentDemo';
 
 export const CONTACT_EMAIL = 'hello@tech-atelier.co.uk';
 export const WHATSAPP_URL = 'https://wa.me/447481802985';
@@ -72,6 +73,46 @@ export const AGENTS: Agent[] = [
       'Works through invoices, timesheets, rota changes and the routine inbox, and passes anything unusual to the right person.',
     goodFor: 'Any business with a small admin team',
     measuredBy: 'Hours saved, error rate, days to invoice',
+  },
+];
+
+/** Featured agents with demo videos, shown above the agent cards. */
+export const DEMOS: Omit<AgentDemoProps, 'reverse'>[] = [
+  {
+    eyebrow: 'See one at work · Lead generation',
+    name: 'Referral Outreach Agent',
+    description:
+      'Finds the businesses most likely to send you clients, writes to each one personally, and turns their replies into warm leads.',
+    points: [
+      'Finds new referral partners every week and scores each one for fit',
+      'Writes a personal email to each, checked against UK email law first',
+      'You approve every email before anything is sent',
+      'Reads replies, flags warm leads straight away and handles opt-outs',
+      'Sends one polite follow-up, then a summary every Monday',
+    ],
+    goodFor: 'Law firms, care providers, mortgage brokers, clinics, accountants',
+    measuredBy: 'Warm replies, meetings booked, referrals received',
+    video: 'videos/referral-outreach-agent.mp4',
+    poster: 'videos/referral-outreach-agent-poster.jpg',
+    caption: 'Shown working for a private client law firm, with example data.',
+  },
+  {
+    eyebrow: 'See one at work · Inspection readiness',
+    name: 'CQC Readiness Agent',
+    description:
+      'Reads the evidence your care service already holds, finds what an inspector is likely to question, and puts your manager through a practice inspection.',
+    points: [
+      'Maps your policies, logs, care plans and minutes to the five key questions',
+      'Checks what your policies promise against what your records show',
+      'Ranks every gap with the fix, who owns it and when',
+      'Runs a mock inspection interview and records the findings',
+      'Re-runs each month so you can show the improvement',
+    ],
+    goodFor: 'Home care agencies, supported living, care homes',
+    measuredBy: 'Gaps closed, readiness score, hours spent preparing for inspection',
+    video: 'videos/cqc-readiness-agent.mp4',
+    poster: 'videos/cqc-readiness-agent-poster.jpg',
+    caption: 'Shown working for a fictional home care agency, with example data.',
   },
 ];
 
