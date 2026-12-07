@@ -3,7 +3,8 @@ import { CONTACT_EMAIL, WHATSAPP_URL } from '../constants';
 import { asset } from '../lib/asset';
 
 const explore = [
-  { name: 'How it works', href: '#services' },
+  { name: 'See it work', href: '#demos' },
+  { name: 'Our process', href: '#services' },
   { name: 'Agents', href: '#agents' },
   { name: 'Free check', href: '#check' },
   { name: 'Our standard', href: '#standard' },

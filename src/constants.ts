@@ -1,4 +1,4 @@
-import type { Agent, Project, StandardPoint, Step } from './types';
+import type { Agent, StandardPoint, Step } from './types';
 import type { AgentDemoProps } from './components/AgentDemo';
 
 export const CONTACT_EMAIL = 'hello@tech-atelier.co.uk';
@@ -152,24 +152,6 @@ export const STANDARD: StandardPoint[] = [
   {
     title: 'Handed over properly',
     text: 'A runbook, staff training and a named owner on your side.',
-  },
-];
-
-export const PROJECTS: Project[] = [
-  {
-    id: 'food-brand',
-    title: 'Brand and website for a food delivery business',
-    category: 'Brand & web',
-  },
-  {
-    id: 'listing-tool',
-    title: 'AI tool that writes property listings for estate agents',
-    category: 'Product build',
-  },
-  {
-    id: 'church-tools',
-    title: 'Digital tools for a network of churches',
-    category: 'Product build',
   },
 ];
 

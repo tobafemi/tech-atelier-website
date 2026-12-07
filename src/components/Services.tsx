@@ -18,7 +18,7 @@ const Services: React.FC = () => {
     <section id="services" className="py-28 md:py-40 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
-          eyebrow="How it works"
+          eyebrow="Our process"
           title="Start with an audit. Build what's worth building."
           intro="Every client starts with an audit. It shows where an agent would earn its keep and what it would cost, before you commit to anything bigger."
         />

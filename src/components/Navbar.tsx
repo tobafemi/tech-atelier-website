@@ -5,7 +5,8 @@ import { asset } from '../lib/asset';
 import { useContact } from '../lib/contact';
 
 const navLinks = [
-  { name: 'How it works', href: '#services' },
+  { name: 'See it work', href: '#demos' },
+  { name: 'Our process', href: '#services' },
   { name: 'Agents', href: '#agents' },
   { name: 'Free check', href: '#check' },
   { name: 'Our standard', href: '#standard' },
