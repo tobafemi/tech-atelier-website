@@ -65,7 +65,7 @@ const Services: React.FC = () => {
         </div>
 
         <p className="mt-10 text-sm text-slate-500">
-          Need a website as well? We still build them, as an add-on from £399.{' '}
+          Need a website as well? We still build them as an add-on.{' '}
           <button
             onClick={() => openContact('A website')}
             className="font-semibold text-slate-900 underline underline-offset-4 hover:text-emerald-600"

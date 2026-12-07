@@ -9,7 +9,7 @@ export const STEPS: Step[] = [
     id: 'audit',
     number: '01',
     title: 'AI audit',
-    price: '£250–£500 for small teams · from £1,000 for larger businesses',
+    price: 'Where every project starts',
     summary:
       "We look at how your business runs day to day and find the work an agent could take on. You get the options ranked by what they'd save, a check that your systems and data can support them, and a fixed quote for the one worth doing first.",
     includes: [
@@ -37,7 +37,7 @@ export const STEPS: Step[] = [
     id: 'care',
     number: '03',
     title: 'Care and support',
-    price: 'Monthly, from £500',
+    price: 'Ongoing monthly support',
     summary:
       "An agent needs looking after like any other system. We host and monitor yours, fix problems, keep the models up to date and send you a monthly report on what it's done and saved.",
     includes: [
