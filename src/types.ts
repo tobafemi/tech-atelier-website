@@ -19,13 +19,3 @@ export interface StandardPoint {
   title: string;
   text: string;
 }
-
-export interface Project {
-  id: string;
-  title: string;
-  category: string;
-  /** Optional demo video. When set, the card plays it instead of showing the icon tile. */
-  videoUrl?: string;
-  /** Still image shown before the video plays. */
-  posterUrl?: string;
-}

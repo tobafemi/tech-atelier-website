@@ -15,7 +15,7 @@ const Agents: React.FC = () => (
     <div className="max-w-7xl mx-auto px-6">
       <SectionHeading
         eyebrow="Agents we build"
-        title="Three agents most businesses can put to work straight away."
+        title="Agents most businesses can put to work straight away."
         intro="Each one starts from a proven base and is set up around your systems, your rules and the way you talk to customers. Anything else worth automating comes out of the audit."
       />
 

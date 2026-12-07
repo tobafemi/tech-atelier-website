@@ -9,7 +9,8 @@ import AgentCheck from './components/AgentCheck';
 import Standard from './components/Standard';
 import Security from './components/Security';
 import About from './components/About';
-import FeaturedWork from './components/FeaturedWork';
+import Demos from './components/Demos';
+import { Analytics } from '@vercel/analytics/react';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
@@ -42,17 +43,18 @@ const App: React.FC = () => {
         <main>
           <Hero />
           <SectorTicker />
+          <Demos />
           <Services />
           <Agents />
           <AgentCheck />
           <Standard />
           <Security />
           <About />
-          <FeaturedWork />
           <CTA />
         </main>
 
         <Footer />
+        <Analytics />
         <ContactModal key={openCount} isOpen={contactOpen} onClose={closeContact} initialTopic={topic} />
       </div>
     </ContactContext.Provider>
