@@ -1,28 +1,21 @@
-import type { ReactNode } from 'react';
-
-export interface Service {
+export interface Step {
   id: string;
+  number: string;
   title: string;
-  description: string;
-  /** e.g. "from £399" — shown under the title when set */
-  price?: string;
-  /** Optional line below description (e.g. guarantee), styled in emerald in the services grid */
-  guarantee?: string;
-  icon: ReactNode;
+  price: string;
+  summary: string;
+  includes: string[];
 }
 
-export interface Project {
+export interface Agent {
   id: string;
-  title: string;
-  category: string;
-  imageUrl: string;
+  name: string;
   description: string;
+  goodFor: string;
+  measuredBy: string;
 }
 
-export interface Testimonial {
-  id: string;
-  author: string;
-  role: string;
-  content: string;
-  company: string;
+export interface StandardPoint {
+  title: string;
+  text: string;
 }
