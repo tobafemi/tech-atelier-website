@@ -11,7 +11,6 @@ import {
   SECTORS,
   SHARE_AN_AGENT_TAKES,
   SIZES,
-  auditPrice,
   estimate,
   type DrainId,
   type HoursId,
@@ -205,12 +204,12 @@ const Result: React.FC<{ answers: Required<Answers>; onRestart: () => void }> = 
         </div>
       )}
 
-      <LeadForm details={details} price={auditPrice(answers.size)} />
+      <LeadForm details={details} />
     </div>
   );
 };
 
-const LeadForm: React.FC<{ details: Record<string, string>; price: string }> = ({ details, price }) => {
+const LeadForm: React.FC<{ details: Record<string, string> }> = ({ details }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [business, setBusiness] = useState('');
@@ -255,7 +254,7 @@ const LeadForm: React.FC<{ details: Record<string, string>; price: string }> = (
         Want the real numbers for your business?
       </h4>
       <p className="text-slate-500 mb-6">
-        An audit for a business your size costs {price}, and the fee comes off any build. Leave your details and
+        An audit replaces these rough figures with your real ones. Leave your details and
         we'll get in touch to arrange it. No obligation.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">

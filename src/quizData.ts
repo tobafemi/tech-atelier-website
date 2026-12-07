@@ -129,7 +129,3 @@ export function estimate(hoursPerWeek: number) {
   const yearly = Math.round((hoursSaved * 52 * HOURLY_COST) / 100) * 100;
   return { hoursSaved, yearly };
 }
-
-export function auditPrice(size: SizeId) {
-  return size === 'micro' || size === 'small' ? '£250–£500' : 'from £1,000';
-}
