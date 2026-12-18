@@ -11,7 +11,7 @@ export const STEPS: Step[] = [
     title: 'The Payback Audit',
     price: '£300 · 5 working days · taken off your build price',
     summary:
-      "We pull a report from your systems, map how the work runs today and rank every option by what it would save. You get a payback estimate for each and one fixed quote for the first. We take you through the findings on a call, or in writing if you prefer, and stay on hand for your questions.",
+      "This is the initial consultation. We get to know your business and look for ways to save you time and money, and to help you grow. Then we recommend the agents and solutions that fit best, with a payback estimate so you can see what each one would save you. We take you through our findings on a call, or in writing if you prefer, and answer any questions you have.",
     includes: [
       'Opportunities ranked by value to you',
       'A payback estimate for each one',
