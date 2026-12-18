@@ -5,7 +5,7 @@ import { useContact } from '../lib/contact';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const PROOF = ['Tailor-made', 'Production-grade', 'Secure by design', 'Measured in profit'];
+const PROOF = ['Live in 30 days', 'Fixed price', 'Audit fee taken off your build', 'Secure by design'];
 
 const LOG = [
   { time: '09:02', task: 'Website enquiry', result: 'Qualified and booked in for a call at 2pm', status: 'done' },
@@ -48,35 +48,35 @@ const Hero: React.FC = () => {
             variants={item}
             className="text-[2.75rem] sm:text-6xl xl:text-7xl font-bold tracking-tighter text-slate-950 leading-[0.95] text-balance mb-8"
           >
-            Automation that grows your revenue <span className="text-emerald-500">and cuts your costs.</span>
+            Your first AI agent, <span className="text-emerald-500">working in your business in 30 days.</span>
           </motion.h1>
 
           <motion.p
             variants={item}
             className="text-lg md:text-xl text-slate-500 leading-relaxed mb-10 max-w-xl font-light text-pretty"
           >
-            AI agents tailor-made for your business, built to production standard and secure by design. Delivered
-            by a team of engineers and business specialists who measure success by your bottom line.
+            We find the one job an agent can take off your team, build it to production standard, and show you the
+            hours it saves every month.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-col sm:flex-row gap-4">
             <motion.button
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => openContact('An AI audit')}
+              onClick={() => document.getElementById('check')?.scrollIntoView({ behavior: 'smooth' })}
               className="px-9 py-5 bg-slate-950 text-white rounded-full flex items-center justify-center gap-3 font-bold text-sm tracking-widest uppercase shadow-xl shadow-slate-950/10 hover:bg-emerald-600 transition-colors"
             >
-              Book an AI audit
+              Get your free agent check
               <ArrowUpRight className="w-5 h-5" />
             </motion.button>
-            <motion.a
+            <motion.button
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              href="#check"
+              onClick={() => openContact('An AI audit')}
               className="px-9 py-5 bg-white text-slate-950 border border-slate-200 rounded-full flex items-center justify-center font-bold text-sm tracking-widest uppercase hover:border-slate-950 transition-colors"
             >
-              Try the free check
-            </motion.a>
+              Book a £300 audit
+            </motion.button>
           </motion.div>
 
           <motion.ul variants={item} className="mt-10 flex flex-wrap gap-x-6 gap-y-3" aria-label="Why Tech Atelier">

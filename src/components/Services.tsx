@@ -19,8 +19,8 @@ const Services: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           eyebrow="Our process"
-          title="Start with an audit. Build what's worth building."
-          intro="Every client starts with an audit. It shows where an agent would earn its keep and what it would cost, before you commit to anything bigger."
+          title="Three steps. Each one says what you get and how long it takes."
+          intro="Start with the free check, then the audit. It shows where an agent would earn its keep and what it would cost, before you commit to anything bigger."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -63,6 +63,33 @@ const Services: React.FC = () => {
             </motion.div>
           ))}
         </div>
+
+        <div className="mt-6 rounded-3xl bg-slate-950 text-white p-8 md:p-12">
+          <span className="text-[11px] font-bold tracking-[0.4em] uppercase text-emerald-400 block mb-4">
+            The Proof Guarantee
+          </span>
+          <h3 className="text-3xl md:text-5xl font-bold tracking-tighter text-balance leading-[1.05] max-w-3xl mb-6">
+            You pay the second half only when the agent hits its target.
+          </h3>
+          <p className="text-slate-300 text-lg font-light max-w-2xl mb-8">
+            Every build has one number to hit, agreed in the audit and measured on your own data. Half to start. Half
+            when the numbers prove it. If it is still short of the target after 120 days, the second half is waived.
+          </p>
+          <p className="text-emerald-300 font-semibold mb-6">
+            If the audit does not find an agent that pays for itself within 6 months, you do not pay for the audit.
+          </p>
+          <p className="text-xs text-slate-500 max-w-3xl">
+            Applies where we have the system access agreed in your contract and the agent is used as set out in it.
+            Targets, measuring periods and payment dates are set out in your agreement.
+          </p>
+        </div>
+
+        <p className="mt-8 text-sm text-slate-500 max-w-3xl">
+          After your first agent, the audit has already ranked your options, so your second build starts from the same
+          list with no second audit to pay for. We take on a limited number of builds each month, so every agent gets
+          proper attention. Time promises run from the date you approve the quote. Access, timings and the full terms
+          are set out in your agreement.
+        </p>
 
         <p className="mt-10 text-sm text-slate-500">
           Need a website as well? We still build them as an add-on.{' '}
