@@ -43,8 +43,8 @@ const App: React.FC = () => {
         <main>
           <Hero />
           <SectorTicker />
-          <Demos />
           <Services />
+          <Demos />
           <Agents />
           <AgentCheck />
           <Standard />
