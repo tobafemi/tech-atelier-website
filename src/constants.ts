@@ -26,11 +26,11 @@ export const STEPS: Step[] = [
     title: 'The First Agent Build',
     price: 'Fixed price, from £3,950 · live 30 days after you approve the quote',
     summary:
-      'One agent doing a real job in your business, tested on your own past cases. Work starts with a short discovery phase, so if your data or systems throw up a problem, you can stop there having paid only for that stage.',
+      "One production-grade agent that works inside your systems like a new hire and starts delivering value from go live. We build it around how your business already runs and test it on your own past cases before it touches live work. Then we guide your team through it and onboard the agent at a pace that suits you, with recorded walkthroughs they can come back to.",
     includes: [
       'One agent live on your real work',
       'People sign off anything that matters',
-      'Staff training and a runbook',
+      'Guided onboarding at your team\'s pace, with recorded walkthroughs and a runbook',
       'A named person to talk to, not a ticket queue',
       'The first month of care included',
     ],
