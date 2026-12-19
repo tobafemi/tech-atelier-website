@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 
 export const TOPICS = [
-  'An AI audit',
+  'An initial consultation',
   'A specific agent',
   'Support for an agent we built',
   'A website',

@@ -1,17 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { CONTACT_EMAIL } from '../constants';
 
 const background = [
-  'Engineering: agents, integrations, cloud infrastructure and security',
-  'Product: scoping, testing and adoption, with roots in regulated clinical software',
-  'Business: process mapping, return on investment and change management',
+  'Clinical software and health technology, where every release has to be tested and traceable',
+  'Accredited product and project delivery',
+  'Working with clients in London, across the UK and abroad',
 ];
 
 const promises = [
   'A fixed price before any build starts',
   'Plain-English updates, no jargon',
-  'A named person to talk to, not a ticket queue',
+  'One point of contact who knows your project',
   "If nothing is worth automating, we'll say so",
 ];
 
@@ -28,12 +29,19 @@ const About: React.FC = () => (
           Who we are
         </span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-slate-950 mb-8 leading-[1.05] text-balance">
-          A team of engineers and business specialists.
+          Built with the care of clinical software.
         </h2>
         <p className="text-lg text-slate-500 leading-relaxed font-light mb-10">
-          Tech Atelier brings together people from software engineering, clinical product and business strategy.
-          Some of us have built software where patients depend on every release being tested and traceable. We
-          apply that discipline to every agent we build: a clear scope, proper testing and nothing shipped on hope.
+          Tech Atelier was founded in Kent, with a background in clinical software, health technology and accredited
+          product and project delivery. In clinical software, patients depend on every release being tested and
+          traceable. We bring that same discipline to every agent we build: a clear scope, proper testing and nothing
+          shipped on hope.
+        </p>
+        <p className="text-slate-500 mb-10">
+          Email us at{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-slate-900 underline underline-offset-4 hover:text-emerald-600">
+            {CONTACT_EMAIL}
+          </a>
         </p>
         <ul className="space-y-4">
           {background.map((line) => (

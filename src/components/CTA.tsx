@@ -22,18 +22,18 @@ const CTA: React.FC = () => {
             Find out where an agent would <span className="text-emerald-500">pay for itself.</span>
           </h2>
           <p className="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-2xl mb-12">
-            Book an audit and we'll come back with your options ranked by what they'd save. If nothing is worth
-            building, we'll tell you.
+            Book a £300 consultation. Within 5 working days you get a written workflow assessment with a payback
+            estimate for each option. If nothing is worth building, we'll tell you.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => openContact('An AI audit')}
+              onClick={() => openContact('An initial consultation')}
               className="group inline-flex items-center justify-center gap-4 px-10 py-5 bg-white text-slate-950 rounded-full font-bold uppercase tracking-widest hover:bg-emerald-500 hover:text-white transition-colors"
             >
-              Book an AI audit
+              Book a consultation
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </motion.button>
             <motion.a

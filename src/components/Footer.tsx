@@ -1,14 +1,15 @@
 import React from 'react';
 import { CONTACT_EMAIL, WHATSAPP_URL } from '../constants';
 import { asset } from '../lib/asset';
+import { openCookieSettings } from '../lib/analytics';
 
 const explore = [
-  { name: 'See it work', href: '#demos' },
   { name: 'Our process', href: '#services' },
-  { name: 'Agents', href: '#agents' },
+  { name: 'Ownership & security', href: '#security' },
+  { name: 'Who we help', href: '#sectors' },
+  { name: 'See it work', href: '#demos' },
   { name: 'Free check', href: '#check' },
   { name: 'Our standard', href: '#standard' },
-  { name: 'Security', href: '#security' },
 ];
 
 const Footer: React.FC = () => (
@@ -20,7 +21,7 @@ const Footer: React.FC = () => (
             <img src={asset('tech-atelier-logo.svg')} alt="Tech Atelier" className="h-8 w-auto" />
           </a>
           <p className="text-slate-500 font-light leading-relaxed">
-            Tailor-made, production-grade AI agents for growing businesses. Based in the UK, working with clients worldwide.
+            AI agents for UK small businesses. Founded in Kent, working with clients in London, across the UK and abroad.
           </p>
         </div>
 
@@ -62,9 +63,14 @@ const Footer: React.FC = () => (
 
       <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-slate-200 gap-4">
         <p className="text-sm text-slate-400">© {new Date().getFullYear()} Tech Atelier. All rights reserved.</p>
-        <a href={asset('privacy.html')} className="text-sm text-slate-400 hover:text-slate-900">
-          Privacy notice
-        </a>
+        <div className="flex gap-6">
+          <a href={asset('privacy.html')} className="text-sm text-slate-400 hover:text-slate-900">
+            Privacy notice
+          </a>
+          <button onClick={openCookieSettings} className="text-sm text-slate-400 hover:text-slate-900">
+            Cookie settings
+          </button>
+        </div>
       </div>
     </div>
   </footer>

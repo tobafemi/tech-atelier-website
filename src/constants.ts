@@ -8,45 +8,47 @@ export const STEPS: Step[] = [
   {
     id: 'audit',
     number: '01',
-    title: 'The Payback Audit',
-    price: '£300 · 5 working days · taken off your build price',
+    title: 'Initial Consultation',
+    price: '£300 · 5 working days · taken off your build price if you go ahead',
     summary:
-      "This is the initial consultation. We get to know your business and look for ways to save you time and money, and to help you grow. Then we recommend the agents and solutions that fit best, with a payback estimate so you can see what each one would save you. We take you through our findings on a call, or in writing if you prefer, and answer any questions you have.",
+      "We look at how your business runs today and find the admin jobs an agent could take on. You get a written workflow assessment with a payback estimate for each option, so you can see what it might be worth before you spend more. We take you through it on a call, or in writing if you prefer.",
     includes: [
-      'Opportunities ranked by value to you',
-      'A payback estimate for each one',
-      'A feasibility check on your systems and data',
+      'A written workflow assessment',
+      'A payback estimate for each option',
+      'A check that your systems and data can support it',
       'Quick wins you can act on straight away',
       'A fixed quote for the one worth building first',
     ],
+    guarantee:
+      "You receive a written workflow assessment and payback estimate within 5 working days, or you don't pay.",
   },
   {
     id: 'build',
     number: '02',
-    title: 'The First Agent Build',
-    price: 'Fixed price, from £3,950 · live 30 days after you approve the quote',
+    title: 'First Agent Build',
+    price: 'Fixed price from £3,950 · live within 30 days of quote approval',
     summary:
-      "One production-grade agent that works inside your systems like a new hire and starts delivering value from go live. We build it around how your business already runs and test it on your own past cases before it touches live work. Then we guide your team through it and onboard the agent at a pace that suits you, with recorded walkthroughs they can come back to.",
+      "One agent doing one real admin job inside your own systems. We test it on real past cases from your business before it touches live work. Then we onboard your team at a pace that suits them, with recorded walkthroughs they can come back to.",
     includes: [
-      'One agent live on your real work',
+      'One real admin job, done inside your own systems',
+      'Tested on your real past cases before go-live',
       'People sign off anything that matters',
-      'Guided onboarding at your team\'s pace, with recorded walkthroughs and a runbook',
-      'A named person to talk to, not a ticket queue',
-      'The first month of care included',
+      "Guided onboarding at your team's pace, with a runbook",
+      'The first month of the care plan included',
     ],
   },
   {
     id: 'care',
     number: '03',
-    title: 'The Agent Care Plan',
-    price: '£295 a month · first month included with your build',
+    title: 'Monthly Care Plan',
+    price: '£295 a month · first month included in the build',
     summary:
-      "An agent that still works in month six, with a report that shows what it saved. We host and monitor yours, fix problems, keep the models up to date and make small improvements as you go.",
+      'We keep your agent running properly after go-live. We host and monitor it, fix problems, keep the models up to date and send you a plain-English report every month.',
     includes: [
+      'Hosting',
       'Monitoring and alerts',
       'Fixes and model updates',
-      'A monthly report of what it did and what it saved',
-      'Small improvements as you go',
+      'A plain-English monthly report',
     ],
   },
 ];
@@ -57,7 +59,7 @@ export const AGENTS: Agent[] = [
     name: 'Enquiry & Intake Agent',
     description:
       'Answers website, email and WhatsApp enquiries at any hour, asks the right qualifying questions, books calls and logs every lead in your CRM.',
-    goodFor: 'Care providers, clinics, trades, law firms',
+    goodFor: 'Care providers, private clinics, law firms, trades',
     measuredBy: 'Response time, enquiries converted, admin hours saved',
   },
   {
@@ -92,11 +94,11 @@ export const DEMOS: Omit<AgentDemoProps, 'reverse'>[] = [
       'Reads replies, flags warm leads straight away and handles opt-outs',
       'Sends one polite follow-up, then a summary every Monday',
     ],
-    goodFor: 'Law firms, care providers, mortgage brokers, clinics, accountants',
+    goodFor: 'Law firms, care providers, private clinics, staffing agencies',
     measuredBy: 'Warm replies, meetings booked, referrals received',
     video: 'videos/referral-outreach-agent.mp4',
     poster: 'videos/referral-outreach-agent-poster.jpg',
-    caption: 'Shown working for a private client law firm, with example data.',
+    caption: 'Shown working for a fictional private client law firm.',
   },
   {
     eyebrow: 'See one at work · Inspection readiness',
@@ -114,7 +116,7 @@ export const DEMOS: Omit<AgentDemoProps, 'reverse'>[] = [
     measuredBy: 'Gaps closed, readiness score, hours spent preparing for inspection',
     video: 'videos/cqc-readiness-agent.mp4',
     poster: 'videos/cqc-readiness-agent-poster.jpg',
-    caption: 'Shown working for a fictional home care agency, with example data.',
+    caption: 'Shown working for a fictional home care agency.',
   },
 ];
 
@@ -129,7 +131,7 @@ export const STANDARD: StandardPoint[] = [
   },
   {
     title: 'People sign off what matters',
-    text: 'Anything that pays money, contacts a customer or changes a record can wait for approval.',
+    text: 'A person always approves anything that pays money, contacts a customer or changes a record.',
   },
   {
     title: 'Guardrails',
@@ -137,7 +139,7 @@ export const STANDARD: StandardPoint[] = [
   },
   {
     title: 'A full audit trail',
-    text: 'Every run is logged: what came in, what the agent did and who approved it.',
+    text: 'Every run is logged: the input, the action the agent took and who approved it.',
   },
   {
     title: 'Monitored',
@@ -145,7 +147,7 @@ export const STANDARD: StandardPoint[] = [
   },
   {
     title: 'Data protection by design',
-    text: 'Built to GDPR and your local data laws, with data kept to a minimum and a signed data processing agreement.',
+    text: 'Built for UK GDPR, with data minimisation and a signed Data Processing Agreement.',
   },
   {
     title: 'Predictable running costs',
@@ -158,12 +160,40 @@ export const STANDARD: StandardPoint[] = [
 ];
 
 export const SECTORS_TICKER = [
-  'CARE PROVIDERS',
-  'STAFFING AGENCIES',
-  'CLINICS',
+  'HOME CARE & CARE PROVIDERS',
+  'PRIVATE CLINICS',
   'LAW FIRMS',
-  'ACCOUNTANTS',
+  'STAFFING AGENCIES',
   'TRADES',
-  'ESTATE AGENTS',
-  'PROPERTY MANAGEMENT',
+];
+
+/** Demo label shown on every demo and demo video. */
+export const DEMO_LABEL = 'Demo — uses made-up data for a fictional organisation. Not a client result.';
+
+export const SECTORS = [
+  {
+    id: 'care',
+    name: 'Home care & care providers',
+    text: 'CQC evidence readiness, staff compliance documents, rota changes and the admin that comes with them.',
+  },
+  {
+    id: 'clinics',
+    name: 'Private clinics',
+    text: 'Enquiries, bookings, patient forms and follow-ups, with a person approving anything clinical.',
+  },
+  {
+    id: 'law',
+    name: 'Law firms',
+    text: 'New enquiries, client intake, document chasing and routine updates to clients.',
+  },
+  {
+    id: 'staffing',
+    name: 'Staffing agencies',
+    text: 'Right-to-work and DBS checks, timesheets and keeping candidate records up to date.',
+  },
+  {
+    id: 'trades',
+    name: 'Trades',
+    text: 'Missed calls, quote requests, job booking and invoice chasing.',
+  },
 ];

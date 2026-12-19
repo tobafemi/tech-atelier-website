@@ -6,7 +6,7 @@ import { useContact, type Topic } from '../lib/contact';
 import SectionHeading from './SectionHeading';
 
 const topicFor: Record<string, Topic> = {
-  audit: 'An AI audit',
+  audit: 'An initial consultation',
   build: 'A specific agent',
   care: 'Support for an agent we built',
 };
@@ -19,8 +19,8 @@ const Services: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           eyebrow="Our process"
-          title="Three steps. Each one says what you get and how long it takes."
-          intro="Start with the free check, then the audit. It shows where an agent would earn its keep and what it would cost, before you commit to anything bigger."
+          title="Three steps, each with a fixed price."
+          intro="Start with the free check, then the consultation. You see what an agent could do for you and what it would cost before you commit to anything bigger."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -46,7 +46,7 @@ const Services: React.FC = () => {
               <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-950 mb-2">{step.title}</h3>
               <p className="text-sm font-semibold text-emerald-700 mb-6">{step.price}</p>
               <p className="text-slate-500 leading-relaxed font-light mb-8">{step.summary}</p>
-              <ul className="space-y-3 mb-10">
+              <ul className="space-y-3 mb-8">
                 {step.includes.map((line) => (
                   <li key={line} className="flex gap-3 text-sm text-slate-700">
                     <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-emerald-500" />
@@ -54,41 +54,26 @@ const Services: React.FC = () => {
                   </li>
                 ))}
               </ul>
+              {step.guarantee && (
+                <p className="mb-8 text-sm font-semibold text-slate-900 bg-white border border-emerald-500/30 rounded-2xl p-4">
+                  {step.guarantee}
+                </p>
+              )}
               <button
                 onClick={() => openContact(topicFor[step.id])}
                 className="mt-auto self-start text-[11px] font-bold tracking-widest uppercase text-slate-950 border-b-2 border-slate-950 pb-1 hover:text-emerald-600 hover:border-emerald-600 transition-colors"
               >
-                {index === 0 ? 'Book an audit →' : 'Ask about this →'}
+                {index === 0 ? 'Book a consultation →' : 'Ask about this →'}
               </button>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-6 rounded-3xl bg-slate-950 text-white p-8 md:p-12">
-          <span className="text-[11px] font-bold tracking-[0.4em] uppercase text-emerald-400 block mb-4">
-            The Proof Guarantee
-          </span>
-          <h3 className="text-3xl md:text-5xl font-bold tracking-tighter text-balance leading-[1.05] max-w-3xl mb-6">
-            You pay the second half only when the agent hits its target.
-          </h3>
-          <p className="text-slate-300 text-lg font-light max-w-2xl mb-8">
-            Every build has one number to hit, agreed in the audit and measured on your own data. Half to start. Half
-            when the numbers prove it. If it is still short of the target after 120 days, the second half is waived.
-          </p>
-          <p className="text-emerald-300 font-semibold mb-6">
-            If the audit does not find an agent that pays for itself within 6 months, you do not pay for the audit.
-          </p>
-          <p className="text-xs text-slate-500 max-w-3xl">
-            Applies where we have the system access agreed in your contract and the agent is used as set out in it.
-            Targets, measuring periods and payment dates are set out in your agreement.
-          </p>
-        </div>
-
         <p className="mt-8 text-sm text-slate-500 max-w-3xl">
-          After your first agent, the audit has already ranked your options, so your second build starts from the same
-          list with no second audit to pay for. We take on a limited number of builds each month, so every agent gets
-          proper attention. Time promises run from the date you approve the quote. Access, timings and the full terms
-          are set out in your agreement.
+          After your first agent, your consultation has already ranked your options, so a second build starts from the
+          same list with no second consultation fee. We take on a limited number of builds each month, so every agent
+          gets proper attention. Time promises run from the date you approve the quote. Payback figures are estimates,
+          not a guarantee of savings. Access, timings and the full terms are set out in your agreement.
         </p>
 
         <p className="mt-10 text-sm text-slate-500">

@@ -18,6 +18,7 @@ import {
   type SizeId,
 } from '../quizData';
 import { submitLead, type SubmitResult } from '../lib/submitLead';
+import { trackEvent } from '../lib/analytics';
 import { asset } from '../lib/asset';
 import SectionHeading from './SectionHeading';
 
@@ -47,6 +48,7 @@ const AgentCheck: React.FC = () => {
   const choose = (key: keyof Answers, id: string) => {
     setAnswers((a) => ({ ...a, [key]: id }));
     setStep((s) => s + 1);
+    if (step === QUESTIONS.length - 1) trackEvent('agent_check_complete');
   };
 
   const restart = () => {
@@ -189,7 +191,7 @@ const Result: React.FC<{ answers: Required<Answers>; onRestart: () => void }> = 
           </p>
           <p className="mt-auto text-xs text-slate-500 leading-relaxed">
             Based on your answer, staff time at {gbp(HOURLY_COST)} an hour, and an agent taking on about{' '}
-            {Math.round(SHARE_AN_AGENT_TAKES * 100)}% of the work. An audit replaces these guesses with your real
+            {Math.round(SHARE_AN_AGENT_TAKES * 100)}% of the work. A consultation replaces these guesses with your real
             figures.
           </p>
         </div>
@@ -224,6 +226,7 @@ const LeadForm: React.FC<{ details: Record<string, string> }> = ({ details }) =>
     setError('');
     setState('sending');
     const result = await submitLead({ source: 'quiz', name, email, business, website, details });
+    trackEvent('generate_lead', { form_name: 'free_agent_check', method: result });
     setState(result);
   };
 
@@ -237,7 +240,7 @@ const LeadForm: React.FC<{ details: Record<string, string> }> = ({ details }) =>
           </p>
           <p className="text-slate-600">
             {state === 'sent'
-              ? "We'll be in touch to talk through what an audit would look at for your business."
+              ? "We'll be in touch to talk through what a consultation would look at for your business."
               : "Your results are filled in. Press send and we'll be in touch."}
           </p>
         </div>
@@ -254,7 +257,7 @@ const LeadForm: React.FC<{ details: Record<string, string> }> = ({ details }) =>
         Want the real numbers for your business?
       </h4>
       <p className="text-slate-500 mb-6">
-        An audit replaces these rough figures with your real ones. Leave your details and
+        A consultation replaces these rough figures with your real ones. Leave your details and
         we'll get in touch to arrange it. No obligation.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
