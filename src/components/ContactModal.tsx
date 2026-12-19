@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
 import { TOPICS, type Topic } from '../lib/contact';
 import { submitLead, type SubmitResult } from '../lib/submitLead';
+import { trackEvent } from '../lib/analytics';
 import { asset } from '../lib/asset';
 
 interface ContactModalProps {
@@ -73,6 +74,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, initialTop
       message: form.message,
       website: form.website,
     });
+    trackEvent('generate_lead', { form_name: 'contact', topic: form.topic ?? '', method: result });
     setState(result);
   };
 

@@ -6,11 +6,11 @@ import { useContact } from '../lib/contact';
 
 const navLinks = [
   { name: 'Our process', href: '#services' },
-  { name: 'See it work', href: '#demos' },
-  { name: 'Agents', href: '#agents' },
-  { name: 'Free check', href: '#check' },
-  { name: 'Our standard', href: '#standard' },
   { name: 'Security', href: '#security' },
+  { name: 'Who we help', href: '#sectors' },
+  { name: 'See it work', href: '#demos' },
+  { name: 'Free check', href: '#check' },
+  { name: 'About', href: '#about' },
 ];
 
 const Navbar: React.FC = () => {
@@ -51,10 +51,10 @@ const Navbar: React.FC = () => {
           <motion.button
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            onClick={() => openContact('An AI audit')}
+            onClick={() => openContact('An initial consultation')}
             className="px-6 py-3 bg-slate-950 text-white text-[12px] font-bold uppercase tracking-[0.15em] rounded-full hover:bg-emerald-600 transition-colors"
           >
-            Book an audit
+            Book a consultation
           </motion.button>
         </div>
 
@@ -90,10 +90,10 @@ const Navbar: React.FC = () => {
               className="w-full py-4 bg-slate-950 text-white text-center rounded-xl font-bold text-lg"
               onClick={() => {
                 setMobileMenuOpen(false);
-                openContact('An AI audit');
+                openContact('An initial consultation');
               }}
             >
-              Book an audit
+              Book a consultation
             </button>
           </motion.div>
         )}

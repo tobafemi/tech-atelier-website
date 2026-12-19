@@ -5,6 +5,8 @@ export interface Step {
   price: string;
   summary: string;
   includes: string[];
+  /** A deliverable guarantee, shown under the step. */
+  guarantee?: string;
 }
 
 export interface Agent {

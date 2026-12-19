@@ -11,7 +11,7 @@ const Standard: React.FC = () => (
         dark
         eyebrow="Our standard"
         title="Production-grade means it still works in month six."
-        intro="Plenty of AI pilots look good in a demo and quietly fall over a few weeks later. Every agent we ship meets these nine points, and they're written into your proposal."
+        intro="An agent has to keep working long after launch week. Every agent we ship meets these nine points, and they're written into your proposal."
       />
 
       <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-800 rounded-3xl overflow-hidden border border-slate-800">

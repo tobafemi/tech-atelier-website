@@ -2,10 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useContact } from '../lib/contact';
+import { DEMO_LABEL } from '../constants';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const PROOF = ['Live in 30 days', 'Fixed price', 'Audit fee taken off your build', 'Secure by design'];
+const PROOF = ['Live within 30 days', 'Fixed prices', 'People approve what matters', 'Your accounts, your data'];
 
 const LOG = [
   { time: '09:02', task: 'Website enquiry', result: 'Qualified and booked in for a call at 2pm', status: 'done' },
@@ -72,10 +73,10 @@ const Hero: React.FC = () => {
             <motion.button
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => openContact('An AI audit')}
+              onClick={() => openContact('An initial consultation')}
               className="px-9 py-5 bg-white text-slate-950 border border-slate-200 rounded-full flex items-center justify-center font-bold text-sm tracking-widest uppercase hover:border-slate-950 transition-colors"
             >
-              Book a £300 audit
+              Book a £300 consultation
             </motion.button>
           </motion.div>
 
@@ -107,6 +108,9 @@ const Hero: React.FC = () => {
                 </div>
                 <span className="text-[10px] font-mono text-slate-500">Tuesday</span>
               </div>
+              <p className="mb-5 text-[11px] font-semibold text-amber-300 bg-amber-400/10 border border-amber-400/20 rounded-xl px-3 py-2">
+                {DEMO_LABEL}
+              </p>
 
               <ul className="space-y-3">
                 {LOG.map((row, i) => (

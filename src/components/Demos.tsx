@@ -9,7 +9,7 @@ const Demos: React.FC = () => (
       <SectionHeading
         eyebrow="See how it works"
         title="Watch our agents at work."
-        intro="Two agents running on example data, start to finish. Yours would be set up around your own systems, rules and customers."
+        intro="Two demo agents, start to finish, using made-up data for fictional organisations. Yours would be set up around your own systems, rules and customers."
       />
       {DEMOS.map((demo, index) => (
         <AgentDemo key={demo.name} {...demo} reverse={index % 2 === 1} />

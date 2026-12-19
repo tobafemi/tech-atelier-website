@@ -16,7 +16,7 @@ const Agents: React.FC = () => (
       <SectionHeading
         eyebrow="Agents we build"
         title="Agents most businesses can put to work straight away."
-        intro="Each one starts from a proven base and is set up around your systems, your rules and the way you talk to customers. Anything else worth automating comes out of the audit."
+        intro="Each one starts from a proven base and is set up around your systems, your rules and the way you talk to customers. Anything else worth automating comes out of the consultation."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

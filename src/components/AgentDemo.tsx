@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { useContact } from '../lib/contact';
 import { asset } from '../lib/asset';
+import { DEMO_LABEL } from '../constants';
 
 export interface AgentDemoProps {
   /** Small label above the name, e.g. "See one at work · Lead generation" */
@@ -67,7 +68,10 @@ const AgentDemo: React.FC<AgentDemoProps> = ({
       />
 
       <div className={`lg:col-span-7 relative ${reverse ? 'lg:order-last' : ''}`}>
-        <div className="rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video shadow-2xl shadow-emerald-500/10">
+        <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video shadow-2xl shadow-emerald-500/10">
+          <span className="absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 pointer-events-none">
+            Demo
+          </span>
           <video
             ref={videoRef}
             className="w-full h-full object-cover"
@@ -81,7 +85,8 @@ const AgentDemo: React.FC<AgentDemoProps> = ({
             aria-label={`Demo video of the ${name}`}
           />
         </div>
-        <p className="mt-3 text-xs text-slate-500">{caption}</p>
+        <p className="mt-3 text-xs font-semibold text-amber-300">{DEMO_LABEL}</p>
+        <p className="mt-1 text-xs text-slate-500">{caption}</p>
       </div>
 
       <div className="lg:col-span-5 relative">

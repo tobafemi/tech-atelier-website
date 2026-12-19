@@ -10,10 +10,12 @@ import Standard from './components/Standard';
 import Security from './components/Security';
 import About from './components/About';
 import Demos from './components/Demos';
+import Sectors from './components/Sectors';
 import { Analytics } from '@vercel/analytics/react';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
+import CookieBanner from './components/CookieBanner';
 import { ContactContext, type Topic } from './lib/contact';
 
 const App: React.FC = () => {
@@ -44,17 +46,19 @@ const App: React.FC = () => {
           <Hero />
           <SectorTicker />
           <Services />
+          <Security />
+          <Sectors />
           <Demos />
           <Agents />
           <AgentCheck />
           <Standard />
-          <Security />
           <About />
           <CTA />
         </main>
 
         <Footer />
         <Analytics />
+        <CookieBanner />
         <ContactModal key={openCount} isOpen={contactOpen} onClose={closeContact} initialTopic={topic} />
       </div>
     </ContactContext.Provider>
